@@ -25,7 +25,7 @@ This is an **implementation NuGet library** — no abstractions are defined here
 
 - **`DayNumber`** — implements `INumber<uint>`; wraps a single `IDate` and exposes its absolute day number via `DateOnly.DayNumber`.
 - **`EqualCondition`**, **`NotEqualCondition`** — implement `IBool`; evaluate equality across a sequence of `IDate` values.
-- **`BeforeCondition`**, **`AfterCondition`** — implement `IBool`; check strict ascending / descending chronological order.
+- **`AfterCondition`**, **`BeforeCondition`** — implement `IBool`; check strict ascending / descending chronological order, respectively.
 - **`NotBeforeCondition`**, **`NotAfterCondition`** — implement `IBool`; non-strict variants (allow equal adjacent dates).
 
 All condition types accept `params IEnumerable<IDate>` and throw `ArgumentException` on an empty sequence. `GetHashCode()` and `ToString()` are explicitly overridden to throw `NotSupportedException`.

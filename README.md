@@ -21,8 +21,8 @@ All comparison types accept a sequence of `IDate` values and implement `IBool`.
 |------|-------------|
 | `EqualCondition` | `true` if all dates in the sequence are identical |
 | `NotEqualCondition` | `true` if any two dates in the sequence differ |
-| `BeforeCondition` | `true` if dates are in strictly ascending chronological order |
-| `AfterCondition` | `true` if dates are in strictly descending chronological order |
+| `AfterCondition` | `true` if dates are in strictly ascending chronological order |
+| `BeforeCondition` | `true` if dates are in strictly descending chronological order |
 | `NotBeforeCondition` | `true` if dates are in non-descending order (ascending or equal) |
 | `NotAfterCondition` | `true` if dates are in non-ascending order (descending or equal) |
 
@@ -59,10 +59,15 @@ dotnet add package Pure.Primitives.Date.Operations
 ## Usage
 
 ```csharp
+using Pure.Primitives.Abstractions.Bool;
+using Pure.Primitives.Abstractions.Date;
+using Pure.Primitives.Abstractions.Number;
 using Pure.Primitives.Date.Operations;
 
+// startDate, midDate, endDate and someDate are IDate values
+
 // Check if a list of dates is in ascending order
-IBool condition = new BeforeCondition(startDate, midDate, endDate);
+IBool condition = new AfterCondition(startDate, midDate, endDate);
 if (condition.BoolValue)
 {
     // dates are strictly ascending
