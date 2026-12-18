@@ -43,11 +43,9 @@ public sealed record AfterConditionTests
     [Fact]
     public void TakesNegativeResultOnSameValues()
     {
-        IBool isGreaterThan = new AfterCondition(
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate()
-        );
+        IDate date = new CurrentDateSnapshot();
+
+        IBool isGreaterThan = new AfterCondition(date, date, date);
         Assert.False(isGreaterThan.BoolValue);
     }
 
@@ -185,7 +183,7 @@ public sealed record AfterConditionTests
     [Fact]
     public void TakesPositiveResultOnSingleElementInCollection()
     {
-        IBool isGreaterThan = new AfterCondition(new CurrentDate());
+        IBool isGreaterThan = new AfterCondition(new CurrentDateSnapshot());
         Assert.True(isGreaterThan.BoolValue);
     }
 

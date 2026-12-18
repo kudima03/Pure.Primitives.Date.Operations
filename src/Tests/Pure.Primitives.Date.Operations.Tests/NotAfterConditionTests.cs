@@ -42,11 +42,9 @@ public sealed record NotAfterConditionTests
     [Fact]
     public void TakesPositiveResultOnSameValues()
     {
-        IBool condition = new NotAfterCondition(
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate()
-        );
+        IDate date = new CurrentDateSnapshot();
+
+        IBool condition = new NotAfterCondition(date, date, date);
         Assert.True(condition.BoolValue);
     }
 
@@ -66,7 +64,7 @@ public sealed record NotAfterConditionTests
     [Fact]
     public void TakesPositiveResultOnSingleElementInCollection()
     {
-        IBool condition = new NotAfterCondition(new CurrentDate());
+        IBool condition = new NotAfterCondition(new CurrentDateSnapshot());
         Assert.True(condition.BoolValue);
     }
 
