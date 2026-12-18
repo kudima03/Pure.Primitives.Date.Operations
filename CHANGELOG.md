@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- `AfterCondition` no longer returns `false` when the first date is
+  `0001-01-01`, and `BeforeCondition` no longer returns `false` when the first
+  date is `9999-12-31`. The first date is now the starting point of the
+  comparison, so a single date is always `true`.
+- `AfterCondition`, `BeforeCondition`, `NotAfterCondition`, and
+  `NotBeforeCondition` now enumerate the source sequence once per `BoolValue`
+  read instead of twice.
+
+---
+
 ## [1.1.0] — 2026-11-11
 
 ### Added

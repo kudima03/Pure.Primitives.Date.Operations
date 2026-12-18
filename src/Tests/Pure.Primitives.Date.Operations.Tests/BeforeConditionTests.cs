@@ -188,6 +188,84 @@ public sealed record BeforeConditionTests
     }
 
     [Fact]
+    public void TakesPositiveResultOnSingleMinimumDate()
+    {
+        IBool condition = new BeforeCondition(new Date(DateOnly.MinValue));
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnSingleMaximumDate()
+    {
+        IBool condition = new BeforeCondition(new Date(DateOnly.MaxValue));
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnMinimumDateFollowedByLaterDate()
+    {
+        IBool condition = new BeforeCondition(
+            new Date(DateOnly.MinValue),
+            new Date(DateOnly.MinValue.AddDays(1))
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnMaximumDateFollowedByEarlierDate()
+    {
+        IBool condition = new BeforeCondition(
+            new Date(DateOnly.MaxValue),
+            new Date(DateOnly.MaxValue.AddDays(-1))
+        );
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnTwoMinimumDates()
+    {
+        IBool condition = new BeforeCondition(
+            new Date(DateOnly.MinValue),
+            new Date(DateOnly.MinValue)
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnTwoMaximumDates()
+    {
+        IBool condition = new BeforeCondition(
+            new Date(DateOnly.MaxValue),
+            new Date(DateOnly.MaxValue)
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void EnumeratesValuesOnce()
+    {
+        int enumerations = 0;
+
+        IEnumerable<IDate> Dates()
+        {
+            enumerations++;
+            yield return new Date(new DateOnly(2000, 1, 2));
+            yield return new Date(new DateOnly(2000, 1, 1));
+        }
+
+        IBool condition = new BeforeCondition(Dates());
+
+        Assert.True(condition.BoolValue);
+        Assert.Equal(1, enumerations);
+    }
+
+    [Fact]
     public void ThrowsExceptionOnEmptyCollection()
     {
         IBool isBeforeCondition = new BeforeCondition();
