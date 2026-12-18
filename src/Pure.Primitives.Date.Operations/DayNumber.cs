@@ -20,6 +20,11 @@ public sealed record DayNumber : INumber<uint>
                 _date.Day.NumberValue
             ).DayNumber;
 
+    public bool Equals(DayNumber? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

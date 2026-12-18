@@ -28,6 +28,11 @@ public sealed record EqualCondition : IBool
         }
     }
 
+    public bool Equals(EqualCondition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

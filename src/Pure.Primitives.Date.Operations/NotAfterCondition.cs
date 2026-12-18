@@ -45,6 +45,11 @@ public sealed record NotAfterCondition : IBool
         }
     }
 
+    public bool Equals(NotAfterCondition? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
