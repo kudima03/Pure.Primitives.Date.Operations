@@ -16,31 +16,38 @@ public sealed record NotBeforeCondition : IBool
     {
         get
         {
-            if (!_values.Any())
-            {
-                throw new ArgumentException();
-            }
-
             IEnumerable<DateOnly> dates = _values.Select(x => new DateOnly(
                 x.Year.NumberValue,
                 x.Month.NumberValue,
                 x.Day.NumberValue
             ));
 
-            DateOnly prev = DateOnly.MinValue;
+            using IEnumerator<DateOnly> enumerator = dates.GetEnumerator();
 
-            foreach (DateOnly date in dates)
+            if (!enumerator.MoveNext())
             {
-                if (prev > date)
+                throw new ArgumentException();
+            }
+
+            DateOnly previous = enumerator.Current;
+
+            while (enumerator.MoveNext())
+            {
+                if (previous > enumerator.Current)
                 {
                     return false;
                 }
 
-                prev = date;
+                previous = enumerator.Current;
             }
 
             return true;
         }
+    }
+
+    public bool Equals(NotBeforeCondition? other)
+    {
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

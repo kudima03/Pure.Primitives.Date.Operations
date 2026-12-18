@@ -1,4 +1,5 @@
 using Pure.Primitives.Abstractions.Bool;
+using Pure.Primitives.Abstractions.Date;
 using Pure.Primitives.Number;
 using Pure.Primitives.Random.Date;
 
@@ -9,13 +10,9 @@ public sealed record EqualConditionTests
     [Fact]
     public void TakesPositiveResultOnSameValues()
     {
-        IBool equality = new EqualCondition(
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate()
-        );
+        IDate date = new CurrentDateSnapshot();
+
+        IBool equality = new EqualCondition(date, date, date, date, date);
 
         Assert.True(equality.BoolValue);
     }
@@ -23,7 +20,9 @@ public sealed record EqualConditionTests
     [Fact]
     public void TakesPositiveResultOnTwoSameValues()
     {
-        IBool equality = new EqualCondition(new CurrentDate(), new CurrentDate());
+        IDate date = new CurrentDateSnapshot();
+
+        IBool equality = new EqualCondition(date, date);
 
         Assert.True(equality.BoolValue);
     }
@@ -39,12 +38,14 @@ public sealed record EqualConditionTests
     [Fact]
     public void TakesNegativeResultOnAllSameOneDifferentValue()
     {
+        IDate date = new CurrentDateSnapshot();
+
         IBool equality = new EqualCondition(
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate(),
+            date,
+            date,
+            date,
+            date,
+            date,
             new RandomDate()
         );
 
@@ -54,7 +55,7 @@ public sealed record EqualConditionTests
     [Fact]
     public void ProduceTrueOnSingleElementInCollection()
     {
-        IBool equality = new EqualCondition(new CurrentDate());
+        IBool equality = new EqualCondition(new CurrentDateSnapshot());
         Assert.True(equality.BoolValue);
     }
 
@@ -63,6 +64,24 @@ public sealed record EqualConditionTests
     {
         IBool equality = new EqualCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new EqualCondition(new CurrentDate()).Equals(
+                new EqualCondition(new CurrentDate())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new EqualCondition(new CurrentDate()).Equals(new object())
+        );
     }
 
     [Fact]

@@ -28,7 +28,7 @@ This is an **implementation NuGet library** — no abstractions are defined here
 - **`AfterCondition`**, **`BeforeCondition`** — implement `IBool`; check strict ascending / descending chronological order, respectively.
 - **`NotBeforeCondition`**, **`NotAfterCondition`** — implement `IBool`; non-strict variants (allow equal adjacent dates).
 
-All condition types accept `params IEnumerable<IDate>` and throw `ArgumentException` on an empty sequence. `GetHashCode()` and `ToString()` are explicitly overridden to throw `NotSupportedException`.
+All condition types accept `params IEnumerable<IDate>` and throw `ArgumentException` on an empty sequence. `Equals()`, `GetHashCode()` and `ToString()` all throw `NotSupportedException` on every type.
 
 **Dependency on `Pure.Primitives.Abstractions`:** provides `IDate` (day/month/year as `INumber<ushort>`), `IBool` (`BoolValue`), and `INumber<T>` (`NumberValue`). The local sibling repo lives at `../../Pure.Primitives.Abstractions/` relative to `./src`.
 

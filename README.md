@@ -36,6 +36,7 @@ All comparison types accept a sequence of `IDate` values and implement `IBool`.
 
 - **Immutable** — all state is set at construction; `BoolValue` / `NumberValue` are pure computed properties.
 - **Composable** — every type implements a Pure abstraction interface and can be used anywhere `IBool` or `INumber<T>` is accepted.
+- **No record equality** — `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`; compare `BoolValue` / `NumberValue` instead.
 - **AOT-compatible** — no reflection; safe for Native AOT and trimming.
 
 ## Dependencies

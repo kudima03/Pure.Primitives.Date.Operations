@@ -43,11 +43,9 @@ public sealed record AfterConditionTests
     [Fact]
     public void TakesNegativeResultOnSameValues()
     {
-        IBool isGreaterThan = new AfterCondition(
-            new CurrentDate(),
-            new CurrentDate(),
-            new CurrentDate()
-        );
+        IDate date = new CurrentDateSnapshot();
+
+        IBool isGreaterThan = new AfterCondition(date, date, date);
         Assert.False(isGreaterThan.BoolValue);
     }
 
@@ -185,8 +183,86 @@ public sealed record AfterConditionTests
     [Fact]
     public void TakesPositiveResultOnSingleElementInCollection()
     {
-        IBool isGreaterThan = new AfterCondition(new CurrentDate());
+        IBool isGreaterThan = new AfterCondition(new CurrentDateSnapshot());
         Assert.True(isGreaterThan.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnSingleMinimumDate()
+    {
+        IBool condition = new AfterCondition(new Date(DateOnly.MinValue));
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnSingleMaximumDate()
+    {
+        IBool condition = new AfterCondition(new Date(DateOnly.MaxValue));
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesPositiveResultOnMinimumDateFollowedByLaterDate()
+    {
+        IBool condition = new AfterCondition(
+            new Date(DateOnly.MinValue),
+            new Date(DateOnly.MinValue.AddDays(1))
+        );
+
+        Assert.True(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnMaximumDateFollowedByEarlierDate()
+    {
+        IBool condition = new AfterCondition(
+            new Date(DateOnly.MaxValue),
+            new Date(DateOnly.MaxValue.AddDays(-1))
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnTwoMinimumDates()
+    {
+        IBool condition = new AfterCondition(
+            new Date(DateOnly.MinValue),
+            new Date(DateOnly.MinValue)
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void TakesNegativeResultOnTwoMaximumDates()
+    {
+        IBool condition = new AfterCondition(
+            new Date(DateOnly.MaxValue),
+            new Date(DateOnly.MaxValue)
+        );
+
+        Assert.False(condition.BoolValue);
+    }
+
+    [Fact]
+    public void EnumeratesValuesOnce()
+    {
+        int enumerations = 0;
+
+        IEnumerable<IDate> Dates()
+        {
+            enumerations++;
+            yield return new Date(new DateOnly(2000, 1, 1));
+            yield return new Date(new DateOnly(2000, 1, 2));
+        }
+
+        IBool condition = new AfterCondition(Dates());
+
+        Assert.True(condition.BoolValue);
+        Assert.Equal(1, enumerations);
     }
 
     [Fact]
@@ -201,6 +277,24 @@ public sealed record AfterConditionTests
     {
         IBool equality = new AfterCondition();
         _ = Assert.Throws<ArgumentException>(() => equality.BoolValue);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AfterCondition(new CurrentDate()).Equals(
+                new AfterCondition(new CurrentDate())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new AfterCondition(new CurrentDate()).Equals(new object())
+        );
     }
 
     [Fact]
